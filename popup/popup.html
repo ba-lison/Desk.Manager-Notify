@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Desk Notify</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand-container">
+        <div class="brand-mark">
+          <div class="brand-square"></div>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-title-row">
+            <span class="brand-title">DESK</span>
+            <span class="brand-badge">NOTIFY</span>
+          </div>
+          <div class="connection-status">
+            <span class="status-dot" id="status-dot"></span>
+            <span class="status-label" id="status-label">CONECTADO AO DESK</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-theme" title="Alternar Modo Claro/Escuro">
+          <svg id="icon-theme-light" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="icon-theme-dark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="btn-dnd" title="Modo Não Perturbe">
+          <svg id="icon-bell" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <svg id="icon-bell-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            <path d="M18.63 13A17.89 17.89 0 0 1 18 8"></path>
+            <path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"></path>
+            <path d="M18 8a6 6 0 0 0-9.33-5"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="btn-open-desk" title="Abrir Desk Manager">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="tab-feed">
+        Atividades
+        <span class="tab-badge" id="badge-feed-count" style="display: none;">0</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-settings">
+        Configurações
+      </button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="app-body">
+      <!-- 1. Feed Tab -->
+      <section class="tab-pane active" id="tab-feed">
+        <div class="feed-header">
+          <span class="feed-section-label">FEED DE CHAMADOS</span>
+          <button class="link-btn" id="btn-mark-all-read">Marcar como lidas</button>
+        </div>
+
+        <div class="notification-list" id="notification-list"></div>
+
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">✓</div>
+          <div class="empty-title">Nenhuma notificação recente</div>
+          <div class="empty-desc">Alertas em tempo real de novos chamados e respostas de clientes aparecerão aqui.</div>
+        </div>
+      </section>
+
+      <!-- 2. Settings Tab -->
+      <section class="tab-pane" id="tab-settings">
+        <!-- 1. Chaves de API -->
+        <div class="settings-group" id="group-api-credentials">
+          <div class="settings-group-title">CHAVES DE API (OPCIONAL)</div>
+
+          <div class="cred-field">
+            <span class="control-label">Chave de API do Operador</span>
+            <input type="password" id="set-api-operator" class="custom-input" placeholder="Cole sua Chave do Operador" autocomplete="off" spellcheck="false">
+          </div>
+
+          <div class="cred-field">
+            <span class="control-label">Chave de API do Ambiente</span>
+            <input type="password" id="set-api-public" class="custom-input" placeholder="Cole a Chave do Ambiente" autocomplete="off" spellcheck="false">
+          </div>
+
+          <button class="btn-primary" id="btn-save-api">Salvar Chaves</button>
+          <div class="cred-status idle" id="cred-status">Operando via sessão ativa do navegador.</div>
+        </div>
+
+        <!-- 2. Filas Monitoradas -->
+        <div class="settings-group">
+          <div class="settings-group-title">FILAS MONITORADAS</div>
+
+          <label class="setting-item" for="set-queue-meus">
+            <div class="setting-info">
+              <span class="setting-name">Meus Chamados</span>
+              <span class="setting-desc">Chamados atribuídos a você</span>
+            </div>
+            <input type="checkbox" id="set-queue-meus" class="toggle-switch">
+          </label>
+
+          <label class="setting-item" for="set-queue-fila">
+            <div class="setting-info">
+              <span class="setting-name">Fila Geral</span>
+              <span class="setting-desc">Novos chamados sem atendente</span>
+            </div>
+            <input type="checkbox" id="set-queue-fila" class="toggle-switch">
+          </label>
+        </div>
+
+        <!-- 3. Modo Cobertura -->
+        <div class="settings-group" id="group-coverage">
+          <div class="settings-group-header">
+            <div class="settings-group-title">MODO COBERTURA</div>
+            <button class="icon-refresh-btn" id="btn-refresh-operators" title="Recarregar Lista">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 4v6h-6"></path>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+            </button>
+          </div>
+
+          <label class="setting-item" for="set-coverage-active">
+            <div class="setting-info">
+              <span class="setting-name">Ativar Cobertura</span>
+              <span class="setting-desc">Monitorar colegas selecionados</span>
+            </div>
+            <input type="checkbox" id="set-coverage-active" class="toggle-switch">
+          </label>
+
+          <div class="coverage-search-wrap">
+            <input type="text" id="input-search-operator" class="custom-input search-input" placeholder="Filtrar operador...">
+          </div>
+
+          <div class="operators-container" id="operators-container">
+            <div class="operators-loading">Carregando operadores...</div>
+          </div>
+        </div>
+
+        <!-- 4. Notificações & Sinalização -->
+        <div class="settings-group">
+          <div class="settings-group-title">NOTIFICAÇÕES & SINALIZAÇÃO</div>
+
+          <label class="setting-item" for="set-replies">
+            <div class="setting-info">
+              <span class="setting-name">Respostas de Clientes</span>
+              <span class="setting-desc">Notificar quando o cliente responder</span>
+            </div>
+            <input type="checkbox" id="set-replies" class="toggle-switch">
+          </label>
+
+          <label class="setting-item" for="set-status">
+            <div class="setting-info">
+              <span class="setting-name">Mudanças de Status</span>
+              <span class="setting-desc">Notificar alterações de status</span>
+            </div>
+            <input type="checkbox" id="set-status" class="toggle-switch">
+          </label>
+
+          <label class="setting-item" for="set-hud-global">
+            <div class="setting-info">
+              <span class="setting-name">Card Flutuante na Tela</span>
+              <span class="setting-desc">Exibir alerta visual em qualquer página</span>
+            </div>
+            <input type="checkbox" id="set-hud-global" class="toggle-switch">
+          </label>
+
+          <label class="setting-item" for="set-sound" style="margin-top: 2px;">
+            <div class="setting-info">
+              <span class="setting-name">Alerta Sonoro</span>
+              <span class="setting-desc">Tocar som em novas notificações</span>
+            </div>
+            <input type="checkbox" id="set-sound" class="toggle-switch">
+          </label>
+
+          <div class="setting-control-row">
+            <span class="control-label">Estilo do Som</span>
+            <select id="set-sound-style" class="custom-select">
+              <option value="chime">Desk Chime</option>
+              <option value="bell">Warm Bell</option>
+              <option value="pop">Subtle Pop</option>
+            </select>
+          </div>
+
+          <div class="setting-control-row">
+            <span class="control-label">Volume</span>
+            <input type="range" id="set-volume" min="0" max="100" class="custom-slider">
+          </div>
+        </div>
+
+        <!-- 5. Cor Principal do Tema -->
+        <div class="settings-group">
+          <div class="settings-group-title">COR PRINCIPAL DO TEMA</div>
+
+          <div class="color-picker-row">
+            <div class="color-swatches" id="color-swatches">
+              <button class="color-swatch active" data-color="#0086FF" style="background-color: #0086FF;" title="Azul Desk"></button>
+              <button class="color-swatch" data-color="#FF5722" style="background-color: #FF5722;" title="Laranja Totalcad"></button>
+              <button class="color-swatch" data-color="#10B981" style="background-color: #10B981;" title="Verde Esmeralda"></button>
+              <button class="color-swatch" data-color="#8B5CF6" style="background-color: #8B5CF6;" title="Roxo Violeta"></button>
+              <button class="color-swatch" data-color="#EC4899" style="background-color: #EC4899;" title="Rosa Pink"></button>
+              <button class="color-swatch" data-color="#06B6D4" style="background-color: #06B6D4;" title="Ciano"></button>
+            </div>
+            
+            <label class="custom-color-picker-btn" title="Personalizar qualquer cor">
+              <input type="color" id="input-custom-color" value="#0086FF">
+              <span class="custom-color-indicator" id="custom-color-indicator">Personalizar</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Ações de Teste -->
+        <div class="settings-actions" style="display: flex; flex-direction: column; gap: 8px;">
+          <button class="btn-primary" id="btn-test-notification">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            Testar Alerta (Meu Chamado)
+          </button>
+          <button class="btn-secondary" id="btn-test-coverage">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            Testar Alerta (Modo Cobertura)
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-meta">DESK NOTIFY • v1.24.0</div>
+      <button class="footer-link" id="btn-clear-history">Limpar Feed</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

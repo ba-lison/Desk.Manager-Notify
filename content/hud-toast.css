@@ -1,0 +1,217 @@
+/* Desk Notify — HUD Toast Styles (v1.13.0) */
+
+#desknotify-hud-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 99999999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+  font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.desknotify-hud-toast {
+  --accent-color: #0086FF;
+  --accent-text: var(--accent-color);
+  --accent-bg-subtle: color-mix(in srgb, var(--accent-color) 16%, transparent);
+  --accent-border-subtle: color-mix(in srgb, var(--accent-color) 42%, transparent);
+
+  pointer-events: auto;
+  width: 380px;
+  max-width: calc(100vw - 40px);
+  background: #060E28;
+  border: 1px solid #1C2A52;
+  border-left: 4px solid var(--accent-text);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #EAF0FF;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7), 0 0 1px rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transform: translateX(120%);
+  opacity: 0;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.desknotify-hud-toast.active {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.desknotify-hud-toast.closing {
+  transform: translateX(120%);
+  opacity: 0;
+}
+
+/* Light Theme */
+.desknotify-hud-toast.light-theme {
+  --accent-text: var(--accent-color);
+  --accent-bg-subtle: color-mix(in srgb, var(--accent-color) 10%, transparent);
+  --accent-border-subtle: color-mix(in srgb, var(--accent-color) 30%, transparent);
+
+  background: #FFFFFF;
+  border-color: #E2E8F0;
+  border-left-color: var(--accent-text);
+  color: #0F172A;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.desknotify-hud-toast.light-theme .desknotify-hud-company {
+  color: #64748B;
+}
+.desknotify-hud-toast.light-theme .desknotify-hud-time {
+  color: #64748B;
+}
+.desknotify-hud-toast.light-theme .desknotify-hud-close-btn {
+  color: #94A3B8;
+}
+.desknotify-hud-toast.light-theme .desknotify-hud-close-btn:hover {
+  color: #0F172A;
+  background: #F1F5F9;
+}
+.desknotify-hud-toast.light-theme .desknotify-hud-code {
+  color: var(--accent-text);
+}
+.desknotify-hud-toast.light-theme .desknotify-hud-user-label {
+  color: #64748B;
+}
+.desknotify-hud-toast.light-theme .desknotify-hud-user-name {
+  color: #0F172A;
+}
+
+/* 1. Empresa e Horário Superior */
+.desknotify-hud-company-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.desknotify-hud-company {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #B4C3E6;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.desknotify-hud-top-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.desknotify-hud-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6E7EA6;
+}
+
+.desknotify-hud-close-btn {
+  background: transparent;
+  border: none;
+  color: #6E7EA6;
+  cursor: pointer;
+  padding: 1px 5px;
+  font-size: 15px;
+  line-height: 1;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.desknotify-hud-close-btn:hover {
+  color: #EAF0FF;
+  background: #16224A;
+}
+
+/* 2. Código e Tag de Status */
+.desknotify-hud-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 1px;
+}
+
+.desknotify-hud-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-text);
+  letter-spacing: 0.5px;
+}
+
+.desknotify-hud-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--accent-bg-subtle);
+  border: 1px solid var(--accent-border-subtle);
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+/* 3. Solicitante / Operador / Software */
+.desknotify-hud-user-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1px;
+}
+
+.desknotify-hud-user-label {
+  font-size: 11px;
+  color: #B4C3E6;
+}
+
+.desknotify-hud-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #EAF0FF;
+}
+
+.desknotify-hud-op-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.desknotify-hud-sw-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+/* Progress bar timer */
+.desknotify-hud-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent-text);
+  width: 100%;
+  transform-origin: left;
+  animation: desknotify-progress 7s linear forwards;
+}
+
+@keyframes desknotify-progress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}

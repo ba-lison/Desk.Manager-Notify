@@ -1,0 +1,20 @@
+# Segredos — NUNCA versionar chaves de API
+.env
+.env.*
+*.local.json
+*secret*
+*credentials*
+
+# Dependências / build (não há build hoje, mas por precaução)
+node_modules/
+dist/
+build/
+*.zip
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

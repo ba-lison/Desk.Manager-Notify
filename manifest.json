@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "Desk Notify — Notificações de Chamados (Não Oficial)",
+  "version": "1.24.0",
+  "description": "Notificações em tempo real de respostas de clientes e mudanças de status no Desk Manager (Extensão Independente).",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "notifications",
+    "alarms",
+    "offscreen",
+    "tabs",
+    "cookies",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.desk.ms/*",
+    "https://api.desk.ms/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    },
+    "default_title": "Desk Notify"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content/hud-toast.js"
+      ],
+      "css": [
+        "content/hud-toast.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/*",
+        "content/*"
+      ],
+      "matches": [
+        "https://*.desk.ms/*"
+      ]
+    }
+  ]
+}
