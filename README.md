@@ -1,155 +1,84 @@
-<div align="center">
+![Desk Notify · Os chamados acompanham seu trabalho](assets/readme/capa-readme.png)
 
-# Desk Notify
+<h1 align="center">Desk Notify</h1>
 
-**Extensão independente e em tempo real de notificações de chamados do [Desk Manager](https://www.deskmanager.com.br/) para Google Chrome.**
+<p align="center">Receba avisos de chamados do Desk Manager enquanto trabalha no navegador.</p>
 
-Avisa o operador instantaneamente quando **um cliente responde**, quando **um colega em cobertura recebe uma mensagem** ou quando **um novo chamado entra na fila** — sem que você precise recarregar a página ou perder o foco do atendimento.
+<p align="center">
+  <img alt="formato: Extensão Chromium" src="https://img.shields.io/badge/formato-Extens%C3%A3o%20Chromium-4C6972?style=flat-square&amp;labelColor=202725">
+  <img alt="idioma: pt-BR" src="https://img.shields.io/badge/idioma-pt--BR-5C6554?style=flat-square&amp;labelColor=202725">
+  <a href="https://github.com/ba-lison/Desk.Manager-Notify/blob/main/LICENSE"><img alt="licença: MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-5C6554?style=flat-square&amp;labelColor=202725"></a>
+</p>
 
-[![Versão](https://img.shields.io/badge/Versão-1.24.0-0086FF.svg?style=for-the-badge)](https://github.com/ba-lison/Desk.Manager-Notify/releases)
-[![Manifest](https://img.shields.io/badge/Manifest-V3-0237FF.svg?style=for-the-badge&logo=googlechrome&logoColor=white)](manifest.json)
-[![Licença](https://img.shields.io/badge/Licença-MIT-green.svg?style=for-the-badge)](LICENSE)
-[![Projeto Sem Fins Lucrativos](https://img.shields.io/badge/Projeto-Sem%20Fins%20Lucrativos-orange.svg?style=for-the-badge)](docs/05-aviso-legal-e-direitos.md)
-[![Privacidade](https://img.shields.io/badge/Privacidade-100%25%20Local-success.svg?style=for-the-badge)](docs/04-seguranca-e-privacidade.md)
-
-</div>
-
----
-
-## Aviso Legal e Declaração de Direitos (Desk Manager)
-
-> [!IMPORTANT]
-> **Este é um projeto independente, de código aberto e estritamente SEM FINS LUCRATIVOS.**
->
-> - **Propriedade da Marca:** **"Desk Manager"**, sua marca registrada, logotipo, plataforma SaaS, identidade visual e API pública oficial são de propriedade exclusiva e todos os direitos são reservados à **[Desk Manager](https://www.deskmanager.com.br/)**.
-> - **Sem Vínculo Oficial:** Esta extensão **não é um produto oficial da Desk Manager**, não possui vínculo institucional, societário, patrocínio ou endosso da empresa responsável pela plataforma.
-> - **Consumo Legítimo da API:** A extensão apenas realiza requisições HTTPS à API oficial fornecida pela plataforma (`api.desk.ms`), utilizando as credenciais de acesso do próprio operador autenticado.
-> - **Sem Monetização ou Coleta:** O projeto é 100% gratuito, sem cobranças, sem anúncios (*ads*), sem telemetria e sem intermediários.
-> - **Política de Contato:** Desenvolvido por operadores e para operadores para otimizar a rotina de suporte. Se a equipe ou os representantes do Desk Manager desejarem qualquer ajuste, contato ou solicitação, basta abrir uma [Issue no GitHub](https://github.com/ba-lison/Desk.Manager-Notify/issues) ou consultar nosso [Aviso Legal Detalhado](docs/05-aviso-legal-e-direitos.md).
+<p align="center">
+  <a href="#começar-a-usar">Começar a usar</a> &nbsp; / &nbsp;
+  <a href="#demonstração-e-recursos">Ver recursos</a> &nbsp; / &nbsp;
+  <a href="#documentação-e-ajuda">Documentação</a>
+</p>
 
 ---
 
-## Principais Recursos
+## Sobre o projeto
 
-| Recurso | Descrição |
-|---|---|
-| **Notificações Nativas do S.O.** | Alertas integrados do Windows, macOS e Linux com código do chamado, cliente, assunto e prévia da mensagem. |
-| **Detecção Inteligente de Resposta** | Audita o histórico do chamado (`/ChamadoHistoricos/lista`) e **só notifica quando o CLIENTE responde** (ignora ações do próprio operador ou do sistema). |
-| **Modo Cobertura Automático** | Carrega a lista de operadores da equipe em tempo real com busca rápida para cobrir chamados de colegas ausentes sem precisar das chaves deles. |
-| **Card Flutuante na Tela (HUD Toast)** | Exibe cards modernos e flutuantes com opção de exibição global (em qualquer página da web) ou focada no Desk Manager. |
-| **Navegação em 1 Clique** | Clicar em qualquer notificação ou card flutuante foca imediatamente na aba do Desk Manager abrindo o chamado correspondente. |
-| **Alto Contraste & Paleta Customizável** | Temas Claro e Escuro com cores oficiais de alto contraste (`#0086FF` dark / `#0237FF` light) e seletor HEX / paleta personalizada. |
-| **Síntese de Áudio WebAudio** | 3 perfis sonoros (*Desk Chime*, *Warm Bell*, *Subtle Pop*) com prévia em tempo real ao soltar o controle de volume ou mudar de estilo. |
-| **Resiliência e Proteção HTTP 429** | Algoritmo inteligente com recuo (*backoff*) exponencial automático caso a API atinja limites de requisição. |
-| **Modo Não Perturbe (DND)** | Silencie áudios e notificações visuais com um único clique no ícone do sino. |
-| **Feed de Atividades em Tempo Real** | Histórico das últimas 50 notificações com filtros semânticos e marcação de lidas. |
-| **Autenticação Autônoma via API** | Funciona em segundo plano mesmo sem abas do Desk abertas utilizando as chaves de API oficiais do operador. |
+Desk Notify é uma extensão independente para navegadores Chromium que consulta a API oficial do Desk Manager e apresenta avisos sobre respostas de clientes, mudanças de status, novos chamados na fila e chamados de operadores selecionados para cobertura. É necessário ter uma conta de operador ativa.
 
----
+A extensão consulta os chamados diretamente pela API, compara o estado local e verifica o histórico para distinguir respostas de clientes das ações do operador. O navegador guarda as notificações e preferências; o projeto não tem backend próprio.
 
-## Instalação Rápida
+## Demonstração e recursos
 
-### 1. Clonar ou Baixar o Repositório
-```bash
-git clone https://github.com/ba-lison/Desk.Manager-Notify.git
-```
-*(Ou baixe o arquivo ZIP através do botão verde **Code** → **Download ZIP** e descompacte em seu computador).*
+### Avisos e acompanhamento
 
-### 2. Ativar no Google Chrome / Edge / Brave
-1. No navegador, acesse `chrome://extensions` (ou `edge://extensions` / `brave://extensions`).
-2. Ative a opção **"Modo do desenvolvedor"** no canto superior direito.
-3. Clique no botão **"Carregar sem compactação"** (*Load unpacked*).
-4. Selecione a pasta raiz `desk-notify` baixada.
-5. Fixe o ícone do **Desk Notify** na barra de ferramentas do navegador.
+| Recurso | Como funciona |
+| --- | --- |
+| Notificações | Avisos do navegador para respostas de clientes, mudanças de status e novos chamados na fila. Clicar abre ou focaliza o chamado. |
+| Modo Cobertura | Seleciona operadores da equipe e acompanha seus chamados usando o acesso do próprio operador; não requer as credenciais das outras pessoas. |
+| Feed | Mantém até 50 avisos no popup, com opções para marcar como lido ou limpar o histórico. |
+| HUD e som | Mostra um card flutuante, permite temas claro e escuro, Não Perturbe, cor de destaque e três sons sintetizados. |
+| Ritmo de consulta | Com uma aba do Desk Manager aberta, a verificação ocorre em torno de cada 15 segundos; sem essas abas, o navegador usa alarmes em intervalos de cerca de um minuto. Respostas HTTP 429 acionam recuo progressivo, respeitando `Retry-After` quando disponível. |
 
----
+A extensão só executa enquanto o navegador está aberto. O HUD pode ser usado dentro do Desk Manager ou na aba ativa do navegador, conforme o escopo escolhido.
 
-## Configuração de Credenciais de API
+## Começar a usar
 
-Para que a extensão monitore chamados de forma autônoma sem depender de uma aba permanentemente aberta, configure suas chaves de API:
+### Instalar e configurar
 
-```
-┌─────────────────────────┐      ┌─────────────────────────┐      ┌─────────────────────────┐      ┌─────────────────────────┐
-│ 1. Desk Manager         │ ───► │ 2. Aba API              │ ───► │ 3. Popup Desk Notify    │ ───► │ 4. Salvar Chaves        │
-│ Cadastros > Operadores  │      │ Copiar Chaves de Acesso │      │ Configurações > Chaves  │      │ Status: Chaves Válidas  │
-└─────────────────────────┘      └─────────────────────────┘      └─────────────────────────┘      └─────────────────────────┘
-```
+É necessário Chrome 116 ou compatível e uma conta ativa no Desk Manager. Baixe o repositório ou um ZIP, abra a página de extensões do navegador, ative o **Modo do desenvolvedor**, escolha **Carregar sem compactação** e selecione a pasta do Desk Notify que contém `manifest.json`. Fixe o ícone na barra para abrir o popup. Não há etapa de `npm install` nem serviço local.
 
-1. Acesse o **Desk Manager** com sua conta de operador.
-2. Navegue até **Cadastros → Operadores → [Seu Usuário] → aba API**.
-3. Copie a **Chave de API do Operador** e a **Chave de API do Ambiente**.
-4. Abra o popup do **Desk Notify** → aba **Configurações** → seção **Chaves de API (Opcional)**.
-5. Cole as chaves e clique em **Salvar Chaves**.
-6. O status indicará **✓ Chaves de API oficiais ativas**.
+As chaves da API são opcionais. No popup, acesse **Configurações → Credenciais de API**, informe a chave do operador e a chave do ambiente e use **Salvar & Testar Login**. Sem chaves, a extensão pode usar o token de sessão de uma aba autenticada do Desk Manager. Chaves, token, preferências e feed ficam em `chrome.storage.local`; as consultas seguem diretamente do navegador para a API oficial.
 
-> 🔒 **Segurança:** As chaves ficam salvas exclusivamente no `chrome.storage.local` do seu navegador. Elas nunca são transmitidas a terceiros.
+**Revise o escopo do HUD antes de usar:** o manifesto solicita `<all_urls>` e o escopo global vem habilitado inicialmente. Assim, detalhes de um chamado podem aparecer sobre qualquer site que esteja na aba ativa. Em **Configurações**, desative o HUD global ou restrinja-o ao Desk Manager se não quiser exibir esses detalhes em outras páginas.
+
+## Documentação e ajuda
+
+| Para consultar | Arquivo |
+| --- | --- |
+| Índice da documentação | [docs/README.md](https://github.com/ba-lison/Desk.Manager-Notify/blob/main/docs/README.md) |
+| Instalação detalhada | [docs/02-guia-de-instalacao.md](https://github.com/ba-lison/Desk.Manager-Notify/blob/main/docs/02-guia-de-instalacao.md) |
+| Endpoints e tratamento de HTTP 429 | [docs/03-integracao-api-deskmanager.md](https://github.com/ba-lison/Desk.Manager-Notify/blob/main/docs/03-integracao-api-deskmanager.md) |
+| Permissões e armazenamento | [docs/04-seguranca-e-privacidade.md](https://github.com/ba-lison/Desk.Manager-Notify/blob/main/docs/04-seguranca-e-privacidade.md) |
+| Contribuição e relato de vulnerabilidade | [CONTRIBUTING.md](https://github.com/ba-lison/Desk.Manager-Notify/blob/main/CONTRIBUTING.md) · [SECURITY.md](https://github.com/ba-lison/Desk.Manager-Notify/blob/main/SECURITY.md) |
+
+Para relatar um problema, abra uma [issue no GitHub](https://github.com/ba-lison/Desk.Manager-Notify/issues).
+
+### Créditos e materiais de terceiros
+
+Projeto independente, sem vínculo formal com a Desk Manager. A licença MIT cobre somente o código da extensão; a marca Desk Manager®, a plataforma, a API e seus materiais pertencem aos respectivos titulares.
+
+## Autoria e licença
+
+Desenvolvido por [Alison Cruz](https://github.com/ba-lison) · **BALISON**.
+
+Distribuído sob a [licença MIT](https://github.com/ba-lison/Desk.Manager-Notify/blob/main/LICENSE).
 
 ---
 
-## Como Funciona a Arquitetura
-
-O Desk Notify foi desenvolvido sob o padrão moderno **Manifest V3**:
-
-```
-+-----------------------------------------------------------------------------------+
-|                        FLUXO DE MONITORAMENTO & EXECUÇÃO                          |
-+-----------------------------------------------------------------------------------+
-|                                                                                   |
-|  [ 1. Login ]            Service Worker ──► POST /Login/autenticar (api.desk.ms)  |
-|                                         ◄── Retorna Token JWT de Sessão           |
-|                                                                                   |
-|  [ 2. Monitoramento ]    Service Worker ──► POST /ChamadosSuporte/lista           |
-|                                         ◄── Lista de chamados com contagem ações  |
-|                                                                                   |
-|  [ 3. Detecção ]         Ações aumentaram no chamado?                             |
-|                          └──► Consulta: POST /ChamadoHistoricos/lista             |
-|                                                                                   |
-|  [ 4. Notificação ]      Se a última mensagem for do cliente:                     |
-|                          ├── 🔔 Dispara Notificação Nativa do Sistema Operacional |
-|                          ├── 🔊 Sintetiza Áudio de Alerta (Offscreen WebAudio)    |
-|                          └── 💬 Atualiza Feed no Popup e HUD Toast na Página      |
-|                                                                                   |
-+-----------------------------------------------------------------------------------+
-```
-
-- **Com aba do Desk aberta:** Um canal duradouro de comunicação (*Keepalive Port*) mantém o Service Worker ativo para verificações a cada 15 segundos.
-- **Sem abas do Desk abertas:** O ciclo passa para o agendador padrão `chrome.alarms` (~1 minuto, limite oficial do Manifest V3).
-
----
-
-## Segurança e Privacidade
-
-- **Zero Telemetria:** Sem rastreadores, analytics ou serviços de terceiros.
-- **Armazenamento 100% Local:** Credenciais e histórico residem exclusivamente no armazenamento isolado do navegador (`chrome.storage.local`).
-- **Comunicação Direta:** As requisições trafegam unicamente entre o seu navegador e os servidores oficiais `api.desk.ms` via HTTPS com criptografia TLS.
-
----
-
-## Estrutura do Projeto
-
-```
-desk-notify/
-├── manifest.json              # Manifesto V3 da extensão
-├── background/
-│   └── service-worker.js      # Polling, autenticação e despacho de alertas
-├── content/
-│   ├── hud-toast.js           # Gerenciador do card flutuante na tela
-│   ├── hud-toast.css          # Estilos responsivos do HUD
-│   └── interceptor-main.js    # Interceptador seguro para autenticação de sessão
-├── offscreen/
-│   ├── audio.html             # Documento de áudio isolado
-│   └── audio.js               # Síntese WebAudio (Chime, Bell, Pop)
-├── popup/
-│   ├── popup.html             # Interface gráfica moderna
-│   ├── popup.css              # Design tokens e temas Claro/Escuro
-│   └── popup.js               # Lógica reativa de configurações e feed
-├── assets/
-│   └── icons/                 # Ícones da extensão (16, 32, 48, 128px)
-└── docs/                      # Documentação técnica e guias
-```
-
----
-
-## Licença
-
-Distribuído sob a licença **MIT**. Consulte o arquivo [LICENSE](LICENSE) para obter mais informações.
+<p align="center">
+  <a href="https://github.com/ba-lison">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/assinatura-grafite.svg">
+      <img src="assets/readme/assinatura-papel.svg" alt="Alison · BALISON" width="280" height="28">
+    </picture>
+  </a>
+  <br>
+  <sub>Tecnologia com traço humano.</sub>
+</p>
