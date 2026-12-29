@@ -1,13 +1,18 @@
-![Desk Notify · Os chamados acompanham seu trabalho](assets/readme/capa-readme.png)
+<picture>
+  <source media="(max-width: 599px) and (prefers-color-scheme: dark)" srcset="assets/readme/capa-celular-escuro.png">
+  <source media="(max-width: 599px)" srcset="assets/readme/capa-celular-claro.png">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/capa-escuro.png">
+  <img src="assets/readme/capa-claro.png" alt="Desk Notify · Avisos de chamados no navegador. Uma pessoa acompanha novos avisos ao lado de uma janela do navegador." width="1280">
+</picture>
 
 <h1 align="center">Desk Notify</h1>
 
 <p align="center">Receba avisos de chamados do Desk Manager enquanto trabalha no navegador.</p>
 
 <p align="center">
-  <img alt="formato: Extensão Chromium" src="https://img.shields.io/badge/formato-Extens%C3%A3o%20Chromium-4C6972?style=flat-square&amp;labelColor=202725">
-  <img alt="idioma: pt-BR" src="https://img.shields.io/badge/idioma-pt--BR-5C6554?style=flat-square&amp;labelColor=202725">
-  <a href="https://github.com/ba-lison/Desk.Manager-Notify/blob/main/LICENSE"><img alt="licença: MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-5C6554?style=flat-square&amp;labelColor=202725"></a>
+  <img alt="formato: Extensão Chromium" src="https://img.shields.io/badge/formato-Extens%C3%A3o%20Chromium-2347B0?style=flat-square">
+  <img alt="idioma: pt-BR" src="https://img.shields.io/badge/idioma-pt--BR-525A68?style=flat-square">
+  <a href="LICENSE"><img alt="licença: MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-525A68?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -68,15 +73,15 @@ Projeto independente, sem vínculo formal com a Desk Manager. A licença MIT cob
 
 Desenvolvido por [Alison Cruz](https://github.com/ba-lison) · **BALISON**.
 
-Distribuído sob a [licença MIT](https://github.com/ba-lison/Desk.Manager-Notify/blob/main/LICENSE).
+Distribuído sob a [licença MIT](LICENSE).
 
 ---
 
 <p align="center">
   <a href="https://github.com/ba-lison">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/assinatura-grafite.svg">
-      <img src="assets/readme/assinatura-papel.svg" alt="Alison · BALISON" width="280" height="28">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/assinatura-escuro.svg">
+      <img src="assets/readme/assinatura-claro.svg" alt="Alison · BALISON" width="110">
     </picture>
   </a>
   <br>
